@@ -1,0 +1,12 @@
+.git
+.gitignore
+.devcontainer
+.ruff_cache
+**/__pycache__
+.streamlit/secrets.toml
+index/*
+!index/readme.txt
+*.pdf
+Dockerfile
+.dockerignore
+README.md
