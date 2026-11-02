@@ -10,3 +10,4 @@ index/*
 Dockerfile
 .dockerignore
 README.md
+.env

@@ -1,3 +1,4 @@
+import os
 import streamlit as st
 from models.LLM import llm
 from tools.index_tool import indexer
@@ -31,12 +32,16 @@ st.markdown(
 indexed = False
 uploaded_file = st.file_uploader("Choose a PDF file", type=["pdf"])
 if uploaded_file:
-    temp_file = f"./{uploaded_file.name}"
-    with open(temp_file, "wb") as file:
-        file.write(uploaded_file.getvalue())
-        file_name = uploaded_file.name
-    indexer(temp_file)
-    app = workflow_compiler()
+    # Streamlit reruns this script on every interaction; only index a newly uploaded file
+    if st.session_state.get("indexed_file_id") != uploaded_file.file_id:
+        temp_file = f"./{uploaded_file.name}"
+        with open(temp_file, "wb") as file:
+            file.write(uploaded_file.getbuffer())
+        indexer(temp_file)
+        os.remove(temp_file)
+        st.session_state.indexed_file_id = uploaded_file.file_id
+        st.session_state.app = workflow_compiler()
+    app = st.session_state.app
     indexed = True
 
 

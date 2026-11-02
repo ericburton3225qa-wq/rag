@@ -3,3 +3,7 @@ primaryColor="#aed0ab"
 backgroundColor="#0f190e"
 secondaryBackgroundColor="#1d332b"
 textColor="#e4efe2"
+
+[server]
+# Uploaded files are held in RAM per session (default limit is 200 MB)
+maxUploadSize=20
